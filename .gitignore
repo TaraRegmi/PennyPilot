@@ -1,0 +1,17 @@
+# Environments
+.env
+.venv
+venv/
+*.pyc
+__pycache__/
+
+# Database
+pennypilot.db
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store

@@ -1,0 +1,87 @@
+💰🛒 PennyPilot: A Multi-Agent Financial and Shopping Assistant
+
+PennyPilot is an advanced AI system built on the Agent Development Kit (ADK) structure, designed to manage personal finance, track spending, and provide intelligent shopping recommendations based on real-time budget constraints.
+
+1. 💡 Core ADK Architecture and Concepts
+
+This project demonstrates Multi-Agent Orchestration by separating responsibilities into two specialized agents that communicate via a central, persistent memory store (SQLite/Flask API).
+ADK Component	Role	Key Functionality
+Financial Agent	Data Source / Accountant	Logs all transactions and income; calculates the Net Balance.
+Shopping Agent	Analyst / Acquirer	Manages the wishlist; performs affordability checks by querying the Financial Agent's data.
+Router (run_agent.py)	ADK Orchestrator	Selects the correct agent and toolset based on user intent (e.g., "buy" vs. "report").
+Universal Memory	Shared State	The agent_session table used to quickly pass the fresh Net Balance between agents (solving the "stateless" problem).
+
+2. ✨ Key Features
+
+    Financial Tracking: Logs expenses and income with dynamic category creation.
+
+    Affordability Check: Shopping Agent checks the live Net Balance before suggesting any purchase.
+
+    Real-Time Search: Integrates with an external search API (e.g., Google Custom Search) to find product links and prices.
+
+    Context Management: Uses Universal Session Memory to remember search results (e.g., option #1) across conversational turns.
+
+    Budgeting: Generates comprehensive monthly spending reports.
+
+3. ⚙️ Prerequisites and Setup
+
+3.1. Software Requirements
+
+    Python 3.8+
+
+    SQLite (Built-in with Python)
+
+3.2. Installation
+
+Navigate to your project directory and install the necessary libraries:
+Bash
+
+pip install Flask requests pydantic google-genai python-dotenv
+
+3.3. API Key Configuration
+
+Create a file named .env in your project root and fill in your unique keys:
+Ini, TOML
+
+GEMINI_API_KEY="YOUR_GEMINI_API_KEY"
+
+# Keys required for real-time external search functionality
+EXTERNAL_API_KEY="YOUR_GOOGLE_CUSTOM_SEARCH_API_KEY"
+EXTERNAL_CX_ID="YOUR_CUSTOM_SEARCH_ENGINE_ID"
+
+3.4. Database Initialization
+
+Run the setup script once to create the necessary tables (transactions, wishlist, agent_session, etc.):
+Bash
+
+python db_setup.py
+
+4. ▶️ Execution and Usage
+
+Step 4.1: Start the Backend Server (Terminal 1)
+
+The Flask API must be running to manage the database and handle all tool calls.
+Bash
+
+# Terminal 1: Run Server
+python app.py
+
+Wait for the message: * Running on http://127.0.0.1:5000
+
+Step 4.2: Start the ADK Orchestrator (Terminal 2)
+
+This runs the main agent logic and starts the interactive chat interface.
+Bash
+
+# Terminal 2: Run Agent
+python run_agent.py
+
+Step 4.3: Sample Commands
+
+Feature to Test	Sample Command	Agent Activated
+Financial Logging	I paid $1200 for rent.	Financial
+Financial Reporting	Give me my report for November 2025.	Financial
+Live Search	I want to find a nice pair of black boots.	Shopping
+Context/Memory Check	Execute purchase: Zara Linen White Midi Dress for 79.99	Shopping
+Affordability Check	What can I buy this month?	Shopping
+Wishlist Management	Add a new coffee maker for $85.	Shopping
