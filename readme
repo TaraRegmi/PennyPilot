@@ -74,7 +74,7 @@ This runs the main agent logic and starts the interactive chat interface.
 Bash
 
 # Terminal 2: Run Agent
-python run_agent.py
+python agent.py
 
 Step 4.3: Sample Commands
 
